@@ -10,9 +10,11 @@
     <packaging>pom</packaging>
     <modules>
         <module>intelligent-base</module>
-        <module>rag</module>
-        <module>visual</module>
+        <module>intelligent-rag</module>
+        <module>intelligent-visual</module>
         <module>manage</module>
+        <module>intelligent-graph-circulate</module>
+        <module>intelligent-graph-route</module>
     </modules>
 
     <properties>
@@ -102,26 +104,26 @@
                    </exclusion>
                </exclusions>
            </dependency>
-<!--            &lt;!&ndash; JJWT 核心 API（编译时依赖） &ndash;&gt;-->
-<!--            &lt;!&ndash; JJWT 实现（运行时依赖，不参与编译） &ndash;&gt;-->
-<!--            &lt;!&ndash; JJWT Jackson 序列化（支持 JSON 解析，适配 Spring Boot 3 的 Jackson 版本） &ndash;&gt;-->
-<!--            <dependency>-->
-<!--                <groupId>io.jsonwebtoken</groupId>-->
-<!--                <artifactId>jjwt-manage.api</artifactId>-->
-<!--                <version>0.12.6</version>-->
-<!--            </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>io.jsonwebtoken</groupId>-->
-<!--                <artifactId>jjwt-impl</artifactId>-->
-<!--                <version>0.12.6</version>-->
-<!--                <scope>runtime</scope>-->
-<!--            </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>io.jsonwebtoken</groupId>-->
-<!--                <artifactId>jjwt-jackson</artifactId>-->
-<!--                <version>0.12.6</version>-->
-<!--                <scope>runtime</scope>-->
-<!--            </dependency>-->
+            <!-- JJWT 核心 API（编译时依赖） -->
+            <!-- JJWT 实现（运行时依赖，不参与编译） -->
+            <!-- JJWT Jackson 序列化（支持 JSON 解析，适配 Spring Boot 3 的 Jackson 版本） -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-manage.api</artifactId>
+                <version>0.12.6</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>0.12.6</version>
+                <scope>runtime</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>0.12.6</version>
+                <scope>runtime</scope>
+            </dependency>
 
 <!--            &lt;!&ndash; EasyExcel 处理alibaba excel第二种处理方式 &ndash;&gt;-->
 <!--            <dependency>-->
@@ -137,12 +139,12 @@
 <!--                <artifactId>jakarta.xml.bind-manage.api</artifactId>-->
 <!--                <version>4.0.2</version>-->
 <!--            </dependency>-->
-<!--            &lt;!&ndash; 敏感词 &ndash;&gt;-->
-<!--            <dependency>-->
-<!--                <groupId>com.github.houbb</groupId>-->
-<!--                <artifactId>sensitive-word</artifactId>-->
-<!--                <version>0.27.0</version>-->
-<!--            </dependency>-->
+            <!-- 敏感词 -->
+            <dependency>
+                <groupId>com.github.houbb</groupId>
+                <artifactId>sensitive-word</artifactId>
+                <version>0.27.0</version>
+            </dependency>
 
 <!--            <dependency>-->
 <!--                <groupId>com.github.ben-manes.caffeine</groupId>-->

@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: visual
+  profiles:
+    active: dev
+  ai:
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: ${PATH_ai_aliyun_api}
+      chat:
+        options:
+          model: qwen3.8-max-0902
+
+

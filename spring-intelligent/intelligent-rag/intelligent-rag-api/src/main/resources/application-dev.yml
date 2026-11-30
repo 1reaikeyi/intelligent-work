@@ -1,0 +1,4 @@
+server:
+  port: 1801
+  tomcat:
+    uri-encoding: UTF-8

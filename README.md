@@ -1,18 +1,18 @@
 <div align="center">
   <h1>Intelligent-workflow，智能体</h1>
-  <h5>Spring cloud + Spring AI Alibaba的Agent 智能体，AI 助手后端平台。<h5> 
+  <h5>C2B2C模式，开发者上架 RAG、多模态、工具、工作流、MCP 等智能体。由Spring Cloud + Spring AI 的智能体应用市集，支持个人订阅使用与企业接入</h5>
 </div>
 
 ## 配置要求
 
 <div align="center">
- <img src="https://img.shields.io/badge/Java-17+ -6DB33F?style=flat-square&logo=java&logoColor=white" alt="Java" />
-    <img src="https://img.shields.io/badge/spring cloud-2025+ -6DB33F?style=flat-square&logo=cloud &logoColor=white" alt="cloud" />
-    <img src="https://img.shields.io/badge/Spring%20Boot-3.+ -6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
-    <img src="https://img.shields.io/badge/MySQL-8.0+ -6DB33F?style=flat-square&logo=mysql&logoColor=white" alt="mysql" />
-    <img src="https://img.shields.io/badge/Redis-7.0+ -6DB33F?style=flat-square&logo=redis&logoColor=white" alt="redis" />
+    <img src="https://img.shields.io/badge/Java-17+ -6DB33F?style=flat-square&logo=java&logoColor=white" alt="Java" />
+    <img src="https://img.shields.io/badge/springCloud-2025.+ -6DB33F?style=flat-square&logo=cloud &logoColor=white" alt="cloud" />
+    <img src="https://img.shields.io/badge/SpringBoot-3.+ -6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
+    <img src="https://img.shields.io/badge/MySQL-8.+ -6DB33F?style=flat-square&logo=mysql&logoColor=white" alt="mysql" />
+    <img src="https://img.shields.io/badge/Redis-7.+ -6DB33F?style=flat-square&logo=redis&logoColor=white" alt="redis" />
     <img src="https://img.shields.io/badge/Spring%20AI-1.1.+ -6DB33F?style=flat-square&logo=spring&logoColor=white" alt="spring ai" />
-    <img src="https://img.shields.io/badge/Vue-Node.js20.+ -6DB33F?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
+    <img src="https://img.shields.io/badge/Node.js-20.+ -6DB33F?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
 </div>
 
 ---
@@ -25,9 +25,9 @@
 
 # 后端说明
 
-## 一、RAG 
+## RAG 
 
-## model
+### model
 
 ```mermaid
 flowchart TD
@@ -107,7 +107,7 @@ flowchart TD
     ST -.->|中断信号| F2
 ```
 
-## 流程结果
+### 流程结果
 
 |                业务难点                |                         业务场景                         |                           解决方案                           |                           选型理由                           |
 | :------------------------------------: | :------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
@@ -131,9 +131,9 @@ flowchart TD
 - Redis 会话缓存查询耗时稳定 < 5ms；
 - 单服务实例稳定支撑并发流式对话 200+，无阻塞堆积。
 
-## 二、多节点智能体
+## 工作流智能体
 
-## model
+### model
 
 1see
 
@@ -184,11 +184,7 @@ flowchart TD
     ST --> S5 --> End
 ```
 
-2audio
-
-<img src="说明/circulate.png" alt="循环节点" style="zoom:50%;" />
-
-## 流程结果
+### 流程结果
 
 |              业务难点              |                        业务场景                        |                           解决方案                           |                           选型理由                           |
 | :--------------------------------: | :----------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
@@ -204,7 +200,7 @@ flowchart TD
 3. 识别流程串行写死在 Service，新增关键词过滤需要重写全部调用逻辑；重构为 StateGraph 节点编排，流程配置化。
 4. 本地文件直接传递 File 对象，容器多实例部署路径不存在；统一 Base64 流转，彻底解决路径兼容问题。
 
-## 三 、MCP
+## MCP
 
 MCP（Model Context Protocol）把「工具能力」与「对话应用」彻底拆开：**mcp-serve 只负责暴露工具**，**mcp-client 只负责消费工具**。客户端启动时自动拉取服务端工具清单，注册为 `ToolCallbackProvider` 挂到 `ChatClient`，模型即可在对话中按需调用远程工具，无需在客户端硬编码任何工具实现。
 

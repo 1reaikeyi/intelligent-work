@@ -1,7 +1,8 @@
 package com.branch.utils;
 
 
-import org.apache.commons.lang.StringUtils;
+
+import ch.qos.logback.core.util.StringUtil;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -382,7 +383,7 @@ public class DateUtil {
     }
 
     public static final String formatYearMonthDay(String dateStr) throws ParseException {
-        if (StringUtils.isNotBlank(dateStr)) {
+        if (StringUtil.isNullOrEmpty(dateStr)) {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             Date date = sdf.parse(dateStr);
             return sdf.format(date);
