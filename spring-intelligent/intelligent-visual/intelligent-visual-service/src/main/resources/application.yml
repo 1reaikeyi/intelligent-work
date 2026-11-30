@@ -3,6 +3,11 @@ spring:
     name: visual
   profiles:
     active: dev
+  datasource:
+    url: jdbc:mysql://192.168.80.128:3306/use_rag
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: ${MYSQL_PASSWORD}
   ai:
     openai:
       base-url: https://dashscope.aliyuncs.com/compatible-mode
@@ -10,5 +15,8 @@ spring:
       chat:
         options:
           model: qwen3.8-max-0902
+img:
+  width-max: 1680
+  depth-max: 1680
 
 
