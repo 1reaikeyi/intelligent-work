@@ -1,6 +1,7 @@
-package service.tools;
+package graph.service.tools;
 
-import model.vo.ChatEventVO;
+
+import graph.model.vo.ChatEventVO;
 import reactor.core.publisher.Flux;
 
 public interface ToolService {

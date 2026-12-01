@@ -1,8 +1,9 @@
-package service.memory.mysql;
+package graph.service.memory.mysql;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import graph.service.mapper.ChatRecordMapper;
-import model.entity.ChatRecord;
+
+import graph.mapper.ChatRecordMapper;
+import graph.model.entity.ChatRecord;
 import org.springframework.stereotype.Service;
 
 @Service

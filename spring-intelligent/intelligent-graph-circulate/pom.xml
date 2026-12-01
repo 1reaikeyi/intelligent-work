@@ -14,7 +14,7 @@
 
         <module>intelligent-graph-circulate-api</module>
         <module>intelligent-graph-circulate-service</module>
-        <module>intelligent-graph-circulate-api</module>
+        <module>intelligent-graph-circulate-model</module>
     </modules>
 
     <artifactId>intelligent-graph-circulate</artifactId>

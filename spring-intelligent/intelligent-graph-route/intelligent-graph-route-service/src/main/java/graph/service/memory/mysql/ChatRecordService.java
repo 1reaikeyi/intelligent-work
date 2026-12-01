@@ -1,7 +1,8 @@
-package service.memory.mysql;
+package graph.service.memory.mysql;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import model.entity.ChatRecord;
+import graph.model.entity.ChatRecord;
+
 
 public interface ChatRecordService extends IService<ChatRecord> {
 }

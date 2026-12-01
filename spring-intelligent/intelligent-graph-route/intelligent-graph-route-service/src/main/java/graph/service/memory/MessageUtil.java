@@ -1,12 +1,13 @@
-package service.memory;
+package graph.service.memory;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONUtil;
-import graph.service.constants.Constant;
+
+import graph.constant.Constant;
 import org.springframework.ai.chat.messages.*;
-import service.tools.ToolResultHolder;
+import graph.service.tools.ToolResultHolder;
 
 /**
  * 消息转换工具类，提供消息对象与JSON字符串之间的转换功能

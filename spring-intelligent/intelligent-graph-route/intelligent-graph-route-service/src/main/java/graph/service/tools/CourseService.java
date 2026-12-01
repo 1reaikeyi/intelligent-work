@@ -1,7 +1,8 @@
-package service.tools;
+package graph.service.tools;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import model.entity.Course;
+import graph.model.entity.Course;
+
 
 public interface CourseService extends IService<Course> {
 }

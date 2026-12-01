@@ -1,6 +1,6 @@
 package graph.model.vo;
 
-import graph.model.enums.MessageTypeEnum;
+import graph.enums.MessageTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

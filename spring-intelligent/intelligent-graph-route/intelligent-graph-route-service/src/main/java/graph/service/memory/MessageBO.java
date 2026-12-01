@@ -1,4 +1,4 @@
-package service.memory;
+package graph.service.memory;
 
 import lombok.Data;
 import org.springframework.ai.chat.messages.AssistantMessage;

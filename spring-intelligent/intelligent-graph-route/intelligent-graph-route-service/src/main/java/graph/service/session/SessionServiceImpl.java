@@ -5,13 +5,19 @@ import cn.hutool.core.stream.StreamUtil;
 import cn.hutool.core.util.RandomUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 
+
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import graph.enums.MessageTypeEnum;
 import graph.mapper.SessionMapper;
 import graph.model.entity.Session;
+import graph.model.vo.ChatSessionVO;
+import graph.model.vo.MessageVO;
 import graph.model.vo.SessionVO;
 import graph.properties.SessionProperties;
+import graph.service.tools.ToolService;
+import graph.service.memory.AssistantMessageBO;
+import graph.service.memory.mysql.ChatRecordService;
 import lombok.extern.slf4j.Slf4j;
-
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.MessageType;
@@ -19,9 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import graph.model.entity.ChatRecord;
 
-import service.memory.AssistantMessageBO;
-import service.memory.mysql.ChatRecordService;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -69,7 +74,7 @@ public class SessionServiceImpl extends ServiceImpl<SessionMapper, Session> impl
     @Override
     public List<MessageVO> queryBySessionId(String sessionId) {
         // 根据会话ID获取对话ID ,从chatmemory中获取历史消息
-        String conversationId = ChatService.getConversationId(sessionId);
+        String conversationId = ToolService.getConversationId(sessionId);
         //message是springai的内部类
         List<Message> messageList = chatMemory.get(conversationId);
         // 过滤并转换消息列表

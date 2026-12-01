@@ -2,22 +2,21 @@ package graph.service.memory.mysql;
 
 import cn.hutool.core.collection.CollStreamUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-
+import graph.model.entity.ChatRecord;
+import graph.service.memory.MessageUtil;
 import org.springframework.ai.chat.memory.ChatMemoryRepository;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
-import service.memory.MessageUtil;
+
 
 import java.util.List;
 
 @Service
-
 public class MysqlChatMemoryRepository implements ChatMemoryRepository {
 
     @Autowired
-    private service.memory.mysql.ChatRecordService chatRecordService;
+    private ChatRecordService chatRecordService;
 
     @Override
     public List<String> findConversationIds() {

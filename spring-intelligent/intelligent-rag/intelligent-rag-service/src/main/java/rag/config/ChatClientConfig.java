@@ -13,7 +13,7 @@ public class ChatClientConfig {
    public ChatClient ragClient(OpenAiChatModel model,
                             @Qualifier("loggerAdvisor") Advisor loggerAdvisor,
                             @Qualifier("messageWindowAdvisor") Advisor messageWindowAdvisor) {
-    return ChatClient.builder(model)
+       return ChatClient.builder(model)
             .defaultAdvisors(loggerAdvisor, messageWindowAdvisor)
             .build();
 }

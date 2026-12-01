@@ -1,14 +1,16 @@
 package graph.api;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import result.Result;
-import model.entity.Session;
-import model.vo.ChatSessionVO;
-import model.vo.MessageVO;
-import model.vo.SessionVO;
+
+import com.branch.response.Result;
+import graph.model.entity.Session;
+import graph.model.vo.ChatSessionVO;
+import graph.model.vo.MessageVO;
+import graph.model.vo.SessionVO;
+import graph.service.session.SessionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import service.session.SessionService;
+
 
 import java.util.List;
 import java.util.Map;

@@ -1,8 +1,9 @@
-package service.tools;
+package graph.service.tools;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import graph.service.mapper.CourseMapper;
-import model.entity.Course;
+
+import graph.mapper.CourseMapper;
+import graph.model.entity.Course;
 import org.springframework.stereotype.Service;
 
 @Service
