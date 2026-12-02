@@ -1,8 +1,9 @@
 package graph.api;
 
+
 import com.alibaba.cloud.ai.graph.CompiledGraph;
-import service.node1.Constant;
-import service.node1.NodeLink1;
+import graph.constant.Constant;
+import graph.service.node.NodeLink1;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

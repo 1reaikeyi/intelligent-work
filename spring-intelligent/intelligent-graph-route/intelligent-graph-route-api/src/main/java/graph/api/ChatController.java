@@ -1,15 +1,13 @@
 package graph.api;
 
-import graph.model.dto.ChatDTO;
-import graph.model.vo.ChatEventVO;
-import graph.node.NodeLink;
+import com.alibaba.cloud.ai.graph.CompiledGraph;
+import graph.constant.Constant;
+
+import graph.service.route.assemble.NodeGraph;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 
 @RestController
@@ -17,10 +15,19 @@ import reactor.core.publisher.Flux;
 public class ChatController {
 
     @Autowired
-    private NodeLink nodeLink;
+    private NodeGraph nodeGraph;
 
-    @PostMapping(produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<ChatEventVO> chat(@RequestBody ChatDTO chatDTO) {
-        return nodeLink.chat(chatDTO.getQuestion(), chatDTO.getSessionId());
+    @PostMapping
+    public Object flow(@RequestParam("question") String question) {
+        // 获取编译后的状态图
+        CompiledGraph compiledGraph = nodeGraph.route();
+        // 执行状态图，invoke() 方法接受 Map<String, Object> 类型参数
+        // 返回 Optional<OverAllState>，通过 map 提取结果
+        return compiledGraph.invoke(Map.of(Constant.QUESTION, question))
+                .map(state -> "question==>" + state.value(Constant.QUESTION, "")
+                        + "route==>" + state.value(Constant.ROUTE, "")
+                        + "result==>" + state.value(Constant.RESULT, "")
+                    )
+                .toString();
     }
 }

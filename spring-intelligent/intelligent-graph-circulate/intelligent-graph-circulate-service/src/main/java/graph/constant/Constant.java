@@ -1,4 +1,4 @@
-package graph.node;
+package graph.constant;
 
 public interface Constant {
     String question = "question";

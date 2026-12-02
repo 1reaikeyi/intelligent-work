@@ -1,4 +1,4 @@
-package graph.node.edge;
+package graph.service.node.edge;
 
 import com.alibaba.cloud.ai.graph.OverAllState;
 import com.alibaba.cloud.ai.graph.action.EdgeAction;
