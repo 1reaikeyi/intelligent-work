@@ -2,8 +2,9 @@ package graph.service.node.edge;
 
 import com.alibaba.cloud.ai.graph.OverAllState;
 import com.alibaba.cloud.ai.graph.action.EdgeAction;
+import graph.constant.Constant;
 import org.springframework.stereotype.Component;
-import service.node1.Constant;
+
 
 
 @Component

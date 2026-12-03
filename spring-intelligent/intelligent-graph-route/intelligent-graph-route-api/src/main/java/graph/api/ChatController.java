@@ -18,15 +18,18 @@ public class ChatController {
     private NodeGraph nodeGraph;
 
     @PostMapping
-    public Object flow(@RequestParam("question") String question) {
+    public Object flow(@RequestParam("question") String question,String sessionId) {
         // 获取编译后的状态图
         CompiledGraph compiledGraph = nodeGraph.route();
         // 执行状态图，invoke() 方法接受 Map<String, Object> 类型参数
         // 返回 Optional<OverAllState>，通过 map 提取结果
-        return compiledGraph.invoke(Map.of(Constant.QUESTION, question))
+        return compiledGraph.invoke(
+                    Map.of(
+                            Constant.QUESTION, question,
+                            Constant.SESSIONID,sessionId))
                 .map(state -> "question==>" + state.value(Constant.QUESTION, "")
-                        + "route==>" + state.value(Constant.ROUTE, "")
-                        + "result==>" + state.value(Constant.RESULT, "")
+                        + "route==>" + state.value(Constant.RESULT, "")
+                        + "result==>" + state.value(Constant.TWO_RESULT, "")
                     )
                 .toString();
     }

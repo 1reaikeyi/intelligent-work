@@ -1,10 +1,10 @@
 package graph.config;
 
 
-import graph.service.tools.ContextTool;
-import graph.service.tools.IDTool;
-import graph.service.tools.ComprehensiveTool;
-import graph.service.tools.PriceTool;
+import graph.service.route.tools.ContextTool;
+import graph.service.route.tools.IDTool;
+import graph.service.route.tools.ComprehensiveTool;
+import graph.service.route.tools.PriceTool;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.openai.OpenAiChatModel;

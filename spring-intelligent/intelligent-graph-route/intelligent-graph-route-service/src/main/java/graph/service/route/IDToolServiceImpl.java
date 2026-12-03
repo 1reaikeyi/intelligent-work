@@ -7,8 +7,8 @@ import cn.hutool.core.util.StrUtil;
 import graph.config.SystemPromptConfig;
 import graph.enums.ChatEventTypeEnum;
 import graph.model.vo.ChatEventVO;
-import graph.service.tools.ToolResultHolder;
-import graph.service.tools.ToolService;
+import graph.service.route.tools.ToolResultHolder;
+import graph.service.route.tools.ToolService;
 import graph.service.session.SessionService;
 import jakarta.annotation.Resource;
 import org.springframework.ai.chat.client.ChatClient;
@@ -65,8 +65,8 @@ public class IDToolServiceImpl implements ToolService {
                         .text(systemPromptConfig.getIdAgentSystemMessage().get())
                         .param("now", LocalDateTime.now())
                 )
-
-                .toolContext(Map.of(REQUEST_ID, requestId)) //通过工具上下文传递参数
+                //通过工具上下文传递参数
+                .toolContext(Map.of(REQUEST_ID, requestId))
 
                 .stream()
                 .chatResponse()

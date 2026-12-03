@@ -8,19 +8,15 @@ import com.alibaba.cloud.ai.graph.exception.GraphStateException;
 import com.alibaba.cloud.ai.graph.state.strategy.AppendStrategy;
 import com.alibaba.cloud.ai.graph.state.strategy.ReplaceStrategy;
 import graph.constant.Constant;
+import graph.service.node.edge.CirculateEdge;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import service.node1.edge.CirculateEdge;
-import service.node1.node.JudgeNode;
-import service.node1.node.ReadNode;
-import service.node1.node.StoryNode;
-
 
 import java.util.Map;
 
 @Configuration
-public class NodeLink1 {
+public class NodeGraph {
     @Autowired
     private StoryNode storyAction;
     @Autowired

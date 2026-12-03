@@ -36,12 +36,14 @@ public class NodeGraph {
             @Override
             public Map<String, KeyStrategy> apply() {
                 return Map.of(
-                        Constant.QUESTION, new ReplaceStrategy(),
                         AgentTypeEnum.ROUTE.getAgentName(), new ReplaceStrategy(),
                         AgentTypeEnum.ID.getAgentName(), new ReplaceStrategy(),
                         AgentTypeEnum.PRICE.getAgentName(), new ReplaceStrategy(),
                         AgentTypeEnum.CONTEXT.getAgentName(), new ReplaceStrategy(),
-                        AgentTypeEnum.COMPREHENSIVE.getAgentName(), new ReplaceStrategy()
+                        AgentTypeEnum.COMPREHENSIVE.getAgentName(), new ReplaceStrategy(),
+                        Constant.QUESTION, new ReplaceStrategy(),
+                        Constant.RESULT,new ReplaceStrategy(),
+                        Constant.TWO_RESULT,new ReplaceStrategy()
                 );
             }
         };

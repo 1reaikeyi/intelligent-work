@@ -1,4 +1,4 @@
-package graph.service.tools;
+package graph.service.route.tools;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import graph.model.entity.Course;

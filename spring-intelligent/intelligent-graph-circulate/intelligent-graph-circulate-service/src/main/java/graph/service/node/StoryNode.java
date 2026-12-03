@@ -7,7 +7,7 @@ import jakarta.annotation.Resource;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.stereotype.Component;
-import service.node1.Constant;
+
 
 import java.util.Map;
 @Component

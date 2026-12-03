@@ -1,4 +1,4 @@
-package graph.service.tools;
+package graph.service.route.tools;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import graph.constant.Constant;
@@ -56,8 +56,7 @@ public class ComprehensiveTool {
                 .map(CourseBO::of)
                 .toList();
 
-        Object requestIdObj = toolContext.getContext().get(Constant.REQUEST_ID);
-        String requestId = requestIdObj != null ? String.valueOf(requestIdObj) : null;
+        String requestId = toolContext.getContext().get("requestId").toString();
         // requestId 缺失时只跳过旁路缓存，不影响主路把结果返回给 LLM
         if (requestId != null) {
             for (CourseBO bo : result) {

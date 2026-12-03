@@ -9,10 +9,10 @@ import lombok.Getter;
 @Getter
 public enum AgentTypeEnum {
     ROUTE("ROUTE", "路由智能体"),
-    ID("id", "id查询智能体"),
-    PRICE("price", "价格查询智能体"),
-    CONTEXT("context", "课程内容查询智能体"),
-    COMPREHENSIVE("comprehensive", "综合查询智能体");
+    ID("ID", "id查询智能体"),
+    PRICE("PRICE", "价格查询智能体"),
+    CONTEXT("CONTEXT", "课程内容查询智能体"),
+    COMPREHENSIVE("COMPREHENSIVE", "综合查询智能体");
 
     private final String agentName;
     private final String desc;

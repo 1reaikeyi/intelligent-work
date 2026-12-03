@@ -4,7 +4,6 @@ public interface ToolParamConstant {
     String COURSE_ID = "课程id";
     String COURSE_PRICE = "课程价格查询";
     String COURSE_CONTEXT = "课程内容";
-    String COURSE_COMPREHENSIVE = "综合查询";
     String COURSE_NAME = "课程名称，模糊匹配，可选";
     String COURSE_PRICE_MIN = "课程价格下限（含），单位元，可选";
     String COURSE_PRICE_MAX = "课程价格上限（含），单位元，可选";

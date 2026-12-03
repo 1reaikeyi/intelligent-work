@@ -1,4 +1,4 @@
-package graph.service.tools;
+package graph.service.route.tools;
 
 
 import graph.constant.Constant;
@@ -33,8 +33,7 @@ public class IDTool {
                             : Character.toLowerCase(className.charAt(0)) + className.substring(1);
                     String field = lowerClassName + "_" + courseBO.getId();
                     // 存储的key
-                    Object requestIdObj = toolContext.getContext().get(Constant.REQUEST_ID);
-                    String requestId = requestIdObj != null ? String.valueOf(requestIdObj) : null;
+                    String requestId = toolContext.getContext().get("requestId").toString();
                     ToolResultHolder.put(requestId, field, courseBO);
                     return courseBO;
                 })

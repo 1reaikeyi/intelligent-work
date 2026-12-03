@@ -7,7 +7,7 @@ import cn.hutool.json.JSONUtil;
 
 import graph.constant.Constant;
 import org.springframework.ai.chat.messages.*;
-import graph.service.tools.ToolResultHolder;
+import graph.service.route.tools.ToolResultHolder;
 
 /**
  * 消息转换工具类，提供消息对象与JSON字符串之间的转换功能
@@ -23,8 +23,8 @@ public class MessageUtil {
             myMessage.setToolCalls(assistantMessage.getToolCalls());
             // 通过 messageId 获取 requestId，再通过 requestId 获取参数列表，如果有，就存储起来
             // 最后，删除 messageId 对应的数据
-            var messageId = Convert.toStr(assistantMessage.getMetadata().get(Constant.ID));
-            var requestId = Convert.toStr(ToolResultHolder.get(messageId, Constant.REQUEST_ID));
+            var messageId = Convert.toStr(assistantMessage.getMetadata().get("id"));
+            var requestId = Convert.toStr(ToolResultHolder.get(messageId, "requestId"));
             var params = ToolResultHolder.get(requestId);
             if (ObjectUtil.isNotEmpty(params)) {
                 myMessage.setParams(params);

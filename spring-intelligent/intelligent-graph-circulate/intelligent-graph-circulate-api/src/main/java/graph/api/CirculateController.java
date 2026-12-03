@@ -3,7 +3,7 @@ package graph.api;
 
 import com.alibaba.cloud.ai.graph.CompiledGraph;
 import graph.constant.Constant;
-import graph.service.node.NodeLink1;
+import graph.service.node.NodeGraph;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,12 +17,12 @@ import java.util.Map;
 public class CirculateController {
 
     @Autowired
-    private NodeLink1 nodeLink1;
+    private NodeGraph nodeGraph;
 
     @PostMapping
     public Object flow(@RequestParam("question") String question) {
         // 获取编译后的状态图
-        CompiledGraph compiledGraph = nodeLink1.circulate();
+        CompiledGraph compiledGraph = nodeGraph.circulate();
         // 执行状态图，invoke() 方法接受 Map<String, Object> 类型参数
         // 返回 Optional<OverAllState>，通过 map 提取结果
         return compiledGraph.invoke(Map.of(Constant.question, question))

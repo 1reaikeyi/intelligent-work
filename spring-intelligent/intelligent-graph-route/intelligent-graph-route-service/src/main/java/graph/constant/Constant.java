@@ -2,13 +2,10 @@ package graph.constant;
 
 public interface Constant {
 
-    String REQUEST_ID = "requestId";
-    String USER_ID = "userId";
-
-    String STOP = "STOP";
 
     String QUESTION = "question";
-    String ROUTE = "route";
+    String SESSIONID = "sessionId";
     String RESULT = "result";
+    String TWO_RESULT = "two_result";
 
 }

@@ -1,4 +1,4 @@
-package graph.service.tools;
+package graph.service.route.tools;
 
 import cn.hutool.core.bean.BeanUtil;
 import graph.constant.Constant;
@@ -25,9 +25,8 @@ public class ContextTool {
     public List<CourseBO> queryCourse(@ToolParam(description = ToolParamConstant.COURSE_CONTEXT) String context, ToolContext toolContext) {
         List<Course> result = courseService.lambdaQuery().like(Course::getPrice, context).list();
         List<CourseBO> courseBOList = BeanUtil.copyToList(result, CourseBO.class);
-        Object requestIdObj = toolContext.getContext().get(Constant.REQUEST_ID);
-        String requestId = requestIdObj != null ? String.valueOf(requestIdObj) : null;
 
+        String requestId = toolContext.getContext().get("requestId").toString();
         for (CourseBO bo : courseBOList) {
             String field = CourseBO.class.getSimpleName() + bo.getId();
             ToolResultHolder.put(requestId, field, bo);

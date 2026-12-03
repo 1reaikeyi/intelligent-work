@@ -30,7 +30,6 @@ public class RouteAgent {
                 .call()
                 .content();
         log.info("路由结果: {}，问题: {}", routeResult, question);
-
         return routeResult;
     }
 }
